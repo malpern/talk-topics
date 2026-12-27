@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>M2 Scheduler</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="An app that fills a personal trainer's week by client priority, texts everyone, and books each yes.">
+<meta property="og:title" content="M2 Scheduler">
+<meta property="og:description" content="Fill a trainer's week without the texting.">
+<meta property="og:image" content="https://malpern.github.io/talk-topics/m2-scheduler/assets/film.jpg">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--ink:#f4f4f2;--soft:#a5a5a2;--line:#2a2a2a;--blue:#5b9bf0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1180px;margin:auto;padding-inline:max(5vw,18px)}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
+header b{display:flex;align-items:center;gap:10px;font-weight:600}
+header img{width:32px;height:32px;border-radius:7px}
+header a{padding-block:10px}
+h1,h2{font-weight:600;letter-spacing:-.035em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,60px);max-width:15ch}
+h2{font-size:clamp(26px,3vw,36px)}
+p{margin:14px 0 0;max-width:62ch;color:var(--soft)}
+.top{padding-block:clamp(24px,4vw,52px) 0}
+.film{position:relative;display:block;width:100%;aspect-ratio:16/9;margin-top:clamp(26px,3.5vw,44px);border-radius:14px;overflow:hidden;background:#000}
+.film>*{width:100%;height:100%;border:0;display:block;object-fit:cover}
+.film span{position:absolute;left:18px;bottom:18px;width:auto;height:auto;padding:11px 20px;border-radius:99px;background:#fff;color:#111;font-weight:600}
+.film:hover span{background:var(--blue)}
+.step{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(40px,6vw,84px);border-bottom:1px solid var(--line)}
+.step img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px}
+.made{padding-block:clamp(44px,6vw,84px)}
+.made ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,52px)}
+.made b{font-weight:600;font-size:19px}
+.made p{margin-top:6px;font-size:16px}
+footer{border-top:1px solid var(--line);padding-block:26px 48px}
+footer p{margin:0;font-size:15px}footer p+p{margin-top:8px}
+@media(max-width:760px){.step,.made ul{grid-template-columns:minmax(0,1fr)}.film{border-radius:10px}.film span{left:10px;bottom:10px;padding:6px 13px;font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+  <b><img src="assets/logo.png" alt="">M2 Scheduler</b>
+  <a href="../">All projects</a>
+</header>
+<main>
+  <section class="top">
+    <h1>Fill a trainer's week without the texting</h1>
+    <p>A personal trainer can lose a Saturday morning to texts: who wants which hour, who has to ask their mom, who never answers. M2 Scheduler drafts the week, and is built to ask everyone and book each yes.</p>
+    <a class="film" id="film" href="https://youtu.be/WUUh3FOpAmQ"><img src="assets/film.jpg" width="1600" height="900" alt="The M2 Scheduler logo and name over a dimmed gym"><span>Watch the film, 2:38</span></a>
+  </section>
+
+  <section class="step">
+    <div><h2>Clients come ranked</h2><p>The trainer decides once what matters most, such as college commitment, grade level and effort. The app ranks everyone from that, and any name can be dragged higher or lower.</p></div>
+    <img src="assets/ranked.webp" alt="Priority screen: three sliders above a ranked list of clients" loading="lazy">
+  </section>
+  <section class="step">
+    <div><h2>One press drafts the week</h2><p>It fills the open hours from the top of the list down, working around the trainer's own calendar. Blue sessions are only proposals: nobody has been asked yet.</p></div>
+    <img src="assets/planned.webp" alt="A week's calendar with proposed sessions in blue and standing sessions in green" loading="lazy">
+  </section>
+  <section class="step">
+    <div><h2>It asks, and reads the answers</h2><p>After the trainer presses send, each client is asked about their hour. A clear yes is booked, a no gets other times, and silence gets a reminder. Anything unclear waits for the trainer.</p></div>
+    <img src="assets/replies.webp" alt="Outreach screen: five confirmed, one waiting, and one question that needs the trainer" loading="lazy">
+  </section>
+  <section class="step">
+    <div><h2>The week is booked</h2><p>Each yes turns green and goes on the calendar. If someone cancels, the hour can be offered to the next client on the list.</p></div>
+    <img src="assets/booked.webp" alt="The same week with every session confirmed in green" loading="lazy">
+  </section>
+
+  <section class="made">
+    <h2>The hard part is being trusted to text</h2>
+    <ul>
+      <li><b>It doesn't guess</b><p>AI reads each reply, but only a clear yes books an hour. "Is it OK if my brother comes along?" goes to the trainer.</p></li>
+      <li><b>It asks once</b><p>Each question is claimed before it is sent, so two presses, or a press and a timer, can't ask the same client twice.</p></li>
+      <li><b>It rehearses</b><p>A pretend week, with made-up clients who text back, lets me run the whole app from start to finish without texting anyone real.</p></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>In development, and not texting real clients yet. Every client shown here is made up.</p>
+  <p>Built with Next.js, Twilio and Google Calendar. The code is private.</p>
+</footer>
+<script>
+{
+  const film = document.getElementById('film');
+  film.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const box = document.createElement('div'), frame = document.createElement('iframe');
+    box.className = 'film';
+    frame.src = 'https://www.youtube-nocookie.com/embed/WUUh3FOpAmQ?autoplay=1&rel=0';
+    frame.title = 'M2 Scheduler film';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    box.append(frame);
+    film.replaceWith(box);
+    frame.focus();
+  });
+}
+</script>
+</body>
+</html>
